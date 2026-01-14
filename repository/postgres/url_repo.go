@@ -17,7 +17,6 @@ type IUrlRepository interface {
 }
 
 func (pgRepo *PostgresRepo) Save(ctx context.Context, url models.URL) error {
-	println("entered here")
 	_, err := pgRepo.DB.Exec(ctx, "INSERT INTO url (long_url, short_url) VALUES($1,$2)", url.LongURL, url.ShortURL)
 	if err != nil {
 		return err
@@ -31,6 +30,5 @@ func (pgRepo *PostgresRepo) GetByShortenedUrl(ctx context.Context, shortUrl stri
 	if err != nil {
 	}
 
-	println(queryResult)
 	return queryResult, nil
 }
